@@ -3,6 +3,7 @@ import 'package:tictactoeui/components/colors.dart';
 import 'package:tictactoeui/components/texts.dart';
 import 'package:tictactoeui/ui/game/game_mixin.dart';
 import 'package:tictactoeui/ui/game/widgets/score_column.dart';
+import 'package:tictactoeui/ui/game/widgets/tap_box.dart';
 
 class GameScreen extends StatefulWidget {
   const GameScreen({super.key});
@@ -12,7 +13,6 @@ class GameScreen extends StatefulWidget {
 }
 
 class _GameScreenState extends State<GameScreen> with GameMixin {
-
 
   @override
   Widget build(BuildContext context) {
@@ -54,24 +54,7 @@ class _GameScreenState extends State<GameScreen> with GameMixin {
                 ),
                 itemBuilder: (BuildContext context, int index) {
                   final String value = board[index];
-                  return InkWell(
-                    onTap: () => handleTap(index),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        border: Border.all(color: Colors.white24),
-                      ),
-                      child: Center(
-                        child: Text(
-                          value,
-                          style: TextStyle(
-                            fontSize: 46,
-                            fontWeight: FontWeight.bold,
-                            color: cellColor(value),
-                          ),
-                        ),
-                      ),
-                    ),
-                  );
+                  return TapBox(value: value, index: index, onTap: handleTap, cellColor: cellColor);
                 },
               ),
             ),
